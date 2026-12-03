@@ -1,0 +1,4 @@
+Paper figures synchronization test
+
+This file is a test artifact for the GitHub and Overleaf synchronization workflow.
+Use this directory for figures exported from experiments.
