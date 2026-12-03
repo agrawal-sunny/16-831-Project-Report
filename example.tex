@@ -4,7 +4,7 @@
 \usepackage[final]{corl_2023} % Uncomment for the camera-ready ``final'' version.
 %\usepackage[preprint]{corl_2023} % Uncomment for pre-prints (e.g., arxiv); This is like ``final'', but will remove the CORL footnote.
 
-\title{Formatting Instructions for 16-831 Course Projects}
+\title{OGPO Fine-tuning on ABC-DiT}
 
 % The \author macro works with any number of authors. There are two
 % commands used to separate the names and addresses of multiple
@@ -20,32 +20,29 @@
 % 	For the initial submission the authors will be anonymized.
 
 \author{
-  Jane E.~Doe\\
-  Department of Electrical Engineering and Computer Sciences\\
-  University of California Berkeley 
-  United States\\
-  \texttt{janedoe@berkeley.edu} \\
-  %% examples of more authors
-  %% \And
-  %% Coauthor \\
-  %% Affiliation \\
-  %% Address \\
-  %% \texttt{email} \\
-  %% \AND
-  %% Coauthor \\
-  %% Affiliation \\
-  %% Address \\
-  %% \texttt{email} \\
-  %% \And
-  %% Coauthor \\
-  %% Affiliation \\
-  %% Address \\
-  %% \texttt{email} \\
-  %% \And
-  %% Coauthor \\
-  %% Affiliation \\
-  %% Address \\
-  %% \texttt{email} \\
+  Sunny Agrawal\\
+  sankalp2 \\
+  \texttt{sankalp2@andrew.cmu.edu} \\
+  \And
+  Andrew Magnuson\\
+  amagnuso \\
+  \texttt{amagnuso@andrew.cmu.edu} \\
+  \And
+  Dawid Plaskowski\\
+  dplaskow \\
+  \texttt{dplaskow@andrew.cmu.edu} \\
+  \And
+  Edmond Wang\\
+  edmondwa \\
+  \texttt{edmondwa@andrew.cmu.edu} \\
+  \And
+  Andrew Wu\\
+  awu5 \\
+  \texttt{awu5@andrew.cmu.edu} \\
+  \And
+  Yidi Zhang\\
+  yidiz2 \\
+  \texttt{yidiz2@andrew.cmu.edu} \\
 }
 
 
@@ -55,7 +52,17 @@
 %===============================================================================
 
 \begin{abstract}
-    The purpose of this document is to provide both the basic paper template and submission guidelines. Abstracts should be a single paragraph, between 4--6 sentences long, ideally. Gross violations will trigger corrections at the camera-ready phase.
+    Generalist bimanual policies trained by behavior cloning are generally capable but
+    struggle to complete certain tasks. For example, when the object is unfamiliar, its placement out-of-distribution, or if the task is long-horizon where small errors compound. One common
+    practice is to collect more human data: ABC fine-tunes a failing policy with rounds of DAgger
+    teleoperation, so progress scales with operator time rather than robot time. OGPO is a recent
+    method for fine-tuning generative control policies that makes online reinforcement learning
+    sample-efficient enough to be worth running on a robot. It has been shown only in
+    simulation, however, on benchmark policies rather than a pretrained generalist, and with episodic
+    resets. We propose a novel pipeline to
+    fine-tune ABC-DiT with OGPO, so that the policy improves from its own experience instead of
+    new human demonstrations, and to extend this to reset-free real-world RL, where the robot
+    practices without an operator.
 \end{abstract}
 
 % Two or three meaningful keywords should be added here
